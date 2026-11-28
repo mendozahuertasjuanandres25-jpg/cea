@@ -86,5 +86,141 @@
   transform: translate(0px, -2px);
 }
 
+.parte-izquierda {
+  padding-left: 0;
+  max-width: 500px;
 
+}
 
+.subtitulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #07182f;
+  margin-bottom: 16px;
+
+}
+
+.cuadrado {
+  width: 6px;
+  height: 6px;
+  background-color: #10294b;
+  border-radius: 1px; 
+}
+
+.parte-izquierda h1{
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -1.5px;
+  color: var(--color-azulnoche);
+  margin-bottom: 18px
+}
+.descripcion {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-azulnoche);
+  max-width: 370px;
+  margin-bottom: 16px;
+
+}
+
+.contenedor-botones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.boton-curso{
+  background-color: var(--color-azul);
+  border: none;
+ border-radius: 5px;
+ padding: 11px 16px;
+ font-size: 11px;
+ font-size: 11px;
+ font-weight: bold;
+ color: var(--color-blanco);
+}
+
+.boton-curso:hover {
+  background-color: var(--color-dorado);
+  color: var(--color-azulnoche);
+
+}
+
+.boton-curso i {
+  margin-left: 8px;
+}
+
+.boton-asesor {
+  background-color: var(--color-dorado);
+  color: var(--color-azul);
+  border-radius: 5px;
+  padding: 11px 16px;
+  font-size: 11px;
+  font-weight: bold;
+}
+.boton-asesor:hover {
+  background-color: var(--color-dorado)
+  color var(--color-azulnoche);
+
+}
+
+.compromiso {
+  display: flex;
+  align-items: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.icono-escudo {
+  width: 26px;
+  height: 26px;
+  border: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-azul)
+}
+
+.compromiso p{
+  font-size: 9px;
+  color: var(--color-dorado);
+  margin-bottom: 0;
+}
+
+.seccion-principal {
+  min-height: auto;
+  padding: 70px 25px;
+
+}
+.parte-izquierda{
+  font-size: 38px;
+
+}
+.descripcion {
+  max-width: 100%;
+
+}
+.contenedor-botones{
+  align-items: flex-start;
+
+}
+
+@media (max-width: 380px) {
+ .contenedor-botones {
+  flex-direction: column;
+  align-items: stretch;
+ }
+ .contenedor-botones a{
+  text-align: center;
+ }
+ 
+}
+
+  
