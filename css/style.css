@@ -114,7 +114,7 @@ transform: translate(-3px);
 }
 
 .etiqueta{
-  display:felx;
+  display:flex;
   align-items: center;
   gap:7px;
   color: var(--color-azulnoche);
@@ -210,7 +210,7 @@ transform: translate(-3px);
 .mensaje p{
   font-size: 12px;
   margin:2px 0 0;
-  color:var(--color-azulnoche)
+  color:var(--color-azulnoche);
 }
 
 .tarjeta{
