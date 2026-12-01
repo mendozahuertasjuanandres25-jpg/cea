@@ -1,4 +1,4 @@
-<<<<<<< Updated upstream
+
 # CEA Vía
 Plataforma web para apoyar la gestión de una academia de conducción: acceso, perfiles, usuarios y roles, matrículas, documentos y pagos.
 =======
