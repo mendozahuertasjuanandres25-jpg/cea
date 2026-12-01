@@ -361,3 +361,271 @@ transform: translate(-3px);
   color: var(--color-azul);
 }
 
+/* Perfil */
+body.pagina-perfil {
+  --verde-oscuro: #193D2E;
+  --azul-oscuro: #081F42;
+  --blanco-texto: #3d3939;
+  --verde-linea: #D5E3D8;
+  --verde-suave: #EDF5EE;
+  --fondo-perfil: #F7FAF6;
+  --sombra-tarjeta: 0 10px 28px rgba(8, 31, 66, 0.06);
+  font-family: 'Inter', sans-serif;
+  background: var(--fondo-perfil);
+  color: var(--blanco-texto);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+body.pagina-perfil a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body.pagina-perfil .barra {
+  background: var(--azul-oscuro);
+  border-bottom: 1px solid var(--verde-linea);
+  box-shadow: 0 4px 16px rgba(8, 31, 66, 0.12);
+}
+
+body.pagina-perfil .logo {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+body.pagina-perfil .logo-marca {
+  display: block;
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(1.12) contrast(1.08);
+}
+
+body.pagina-perfil .menu {
+  display: none;
+  gap: 1.5rem;
+}
+
+body.pagina-perfil .menu a {
+  color: #fff;
+  font-size: 14px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+body.pagina-perfil .menu a:hover,
+body.pagina-perfil .menu a.activo {
+  color: #fff;
+  border-bottom-color: #d6b36a;
+}
+
+body.pagina-perfil .usuario {
+  color: #fff;
+  font-size: 13px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+body.pagina-perfil .usuario:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+body.pagina-perfil .contenido {
+  width: 100%;
+  max-width: 960px;
+  min-height: 0;
+  margin: 0 auto;
+}
+
+body.pagina-perfil .ruta {
+  font-size: 11px;
+  color: #5d6b66;
+  margin-bottom: 24px;
+  letter-spacing: .03em;
+}
+
+body.pagina-perfil .titulo {
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--verde-oscuro);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+body.pagina-perfil .subtitulo {
+  display: block;
+  color: #4a5a54;
+  margin: 0;
+}
+
+body.pagina-perfil .nombre {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+body.pagina-perfil .rol {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 10px;
+  border: 1px solid var(--verde-linea);
+  background: var(--verde-suave);
+  border-radius: 20px;
+}
+
+body.pagina-perfil .bloque {
+  background: #fff;
+  border: 1px solid var(--verde-linea);
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--sombra-tarjeta);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+body.pagina-perfil .bloque:hover {
+  border-color: #b8d0bf;
+  box-shadow: 0 14px 32px rgba(8, 31, 66, 0.09);
+}
+
+body.pagina-perfil .bloque h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--verde-oscuro);
+}
+
+body.pagina-perfil .dato {
+  margin-bottom: 18px;
+}
+
+body.pagina-perfil .dato dt {
+  font-size: 12px;
+  font-weight: 500;
+  color: #5d6b66;
+  margin-bottom: 3px;
+}
+
+body.pagina-perfil .dato dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+body.pagina-perfil .opcional {
+  color: #5d6b66;
+  font-weight: 400;
+}
+
+body.pagina-perfil .nota {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5d6b66;
+}
+
+body.pagina-perfil .texto-suave {
+  color: #4a5a54;
+  font-size: 14px;
+}
+
+body.pagina-perfil .btn-cea,
+body.pagina-perfil .btn-outline-cea {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 20px;
+  border-radius: 8px;
+  transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+body.pagina-perfil .btn-cea:hover,
+body.pagina-perfil .btn-outline-cea:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 12px rgba(8, 31, 66, 0.14);
+}
+
+body.pagina-perfil .btn-cea:focus-visible,
+body.pagina-perfil .btn-outline-cea:focus-visible,
+body.pagina-perfil .menu a:focus-visible,
+body.pagina-perfil .usuario:focus-visible,
+body.pagina-perfil .pie a:focus-visible {
+  outline: 3px solid #d6b36a;
+  outline-offset: 3px;
+}
+
+body.pagina-perfil .btn-cea {
+  background: var(--azul-oscuro);
+  color: #fff;
+  border: 1px solid var(--azul-oscuro);
+}
+
+body.pagina-perfil .btn-cea:hover {
+  background: #0d2c5c;
+  color: #fff;
+}
+
+body.pagina-perfil .btn-outline-cea {
+  background: #fff;
+  color: var(--azul-oscuro);
+  border: 1px solid var(--azul-oscuro);
+}
+
+body.pagina-perfil .btn-outline-cea:hover {
+  background: var(--azul-oscuro);
+  color: #fff;
+}
+
+body.pagina-perfil .estado {
+  background: var(--verde-suave);
+  border: 1px solid var(--verde-linea);
+  border-left: 4px solid var(--verde-oscuro);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+
+body.pagina-perfil .estado small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--verde-oscuro);
+}
+
+body.pagina-perfil .pie {
+  border-top: 1px solid var(--verde-linea);
+  background: #fff;
+  color: #5d6b66;
+  margin-top: 40px;
+}
+
+body.pagina-perfil .pie a:hover {
+  color: var(--verde-oscuro);
+}
+
+@media (min-width: 768px) {
+  body.pagina-perfil .menu {
+    display: flex;
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.pagina-perfil .logo-marca {
+    width: 124px;
+  }
+
+  body.pagina-perfil .usuario {
+    font-size: 12px;
+    padding: 7px 9px;
+  }
+
+  body.pagina-perfil .contenido > .d-flex.justify-content-between {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 16px;
+  }
+}
+
