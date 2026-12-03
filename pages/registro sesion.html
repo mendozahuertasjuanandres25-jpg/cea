@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta | CEA</title>
+    <!--CCS de bootstrap 5.3.3 desde url predeterminada -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="fondo-home pagina-registro">
+    <div class="contenido">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html"><img src="../img/logo_cea.png" alt="Logo CEA"></a>
+            </div>
+            <ul class="menu">
+                <li><a>CURSOS Y LICENCIAS</a></li>
+                <li><a>NUESTRO EQUIPO</a></li>
+                <li><a>CÓMO INSCRIBIRTE</a></li>
+                <li><a>CONTACTO</a></li>
+            </ul>
+            <div class="login">
+                <a href="iniciosesion.html">LOGIN<i class="bi bi-arrow-up-right"></i></a>
+            </div>
+        </nav>
+
+        <main class="registro">
+            <!-- Panel de bienvenida -->
+            <section class="registro-panel" aria-label="Bienvenida">
+                <div>
+                    <div class="etiqueta">
+                        <span></span>
+                        TU ACADEMIA DE CONDUCCIÓN
+                    </div>
+                    <h1>Tu camino<br> empieza aquí.</h1>
+                    <p class="registro-panel-texto">Aprende a conducir con criterio, calma y un equipo que te acompaña.</p>
+                </div>
+
+                <div class="registro-ruta">
+                    <svg viewBox="0 0 420 160" role="img" aria-label="Un camino que sube desde un primer paso hacia más independencia">
+                        <circle cx="10" cy="140" r="6" class="ruta-inicio"/>
+                        <path class="ruta-linea" d="M16 140 H170 C215 140 215 40 262 40 C300 40 340 24 400 20"/>
+                        <path class="ruta-flecha" d="M390 12 L402 20 L390 28"/>
+                    </svg>
+                    <div class="registro-ruta-etiquetas">
+                        <span>Un primer paso</span>
+                        <span>Más independencia</span>
+                    </div>
+                </div>
+
+                <div class="registro-panel-pie">
+                    <small>A TU RITMO. CON NOSOTROS.</small>
+                    <p>No memorizas un camino.<br> Aprendes a conducir.</p>
+                </div>
+            </section>
+
+            <!-- Formulario -->
+            <section class="registro-tarjeta">
+                <div class="registro-tabs" role="tablist">
+                    <a class="registro-tab activo" role="tab" aria-selected="true" href="registro.html">Crear cuenta</a>
+                    <a class="registro-tab" role="tab" aria-selected="false" href="iniciosesion.html">Iniciar sesión</a>
+                </div>
+
+                <h2>Crea tu cuenta</h2>
+                <p class="registro-intro">Tu formación, tus clases y tu progreso.<br> Todo empieza con un primer paso.</p>
+
+                <form action="iniciosesion.html" method="get">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label for="nombre" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="nombre" placeholder="Tu nombre" autocomplete="given-name" required>
+                            <div class="invalid-feedback">Escribe tu nombre.</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="apellidos" class="form-label">Apellidos *</label>
+                            <input type="text" class="form-control" id="apellidos" placeholder="Tus apellidos" autocomplete="family-name" required>
+                            <div class="invalid-feedback">Escribe tus apellidos.</div>
+                        </div>
+                        <div class="col-12">
+                            <label for="correo" class="form-label">Correo electrónico *</label>
+                            <input type="email" class="form-control" id="correo" placeholder="nombre@correo.com" autocomplete="email" required>
+                            <div class="invalid-feedback">Escribe un correo válido.</div>
+                        </div>
+                        <div class="col-12">
+                            <label for="clave" class="form-label">Contraseña *</label>
+                            <input type="password" class="form-control" id="clave" placeholder="Crea una contraseña" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" title="Usa al menos 8 caracteres, una letra y un número." required>
+                            <div class="form-text">Usa al menos 8 caracteres, una letra y un número.</div>
+                            <div class="invalid-feedback">La contraseña debe tener 8 caracteres, una letra y un número.</div>
+                        </div>
+                    </div>
+
+                    <div class="form-check registro-terminos">
+                        <input class="form-check-input" type="checkbox" id="terminos" required>
+                        <label class="form-check-label" for="terminos">
+                            He leído y acepto los <a href="#">Términos y condiciones</a> y la <a href="#">Política de privacidad</a>.
+                        </label>
+                        <div class="invalid-feedback">Debes aceptar para continuar.</div>
+                    </div>
+
+                    <button type="submit" class="btn-curso registro-enviar">
+                        Crear mi cuenta
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+                </form>
+
+                <p class="registro-nota">* Campos obligatorios. Podrás elegir tu curso después.</p>
+                <p class="registro-cambio">¿Ya tienes una cuenta? <a href="iniciosesion.html">Inicia sesión</a></p>
+            </section>
+        </main>
+
+        <footer class="beneficios">
+            <div class="beneficio">
+                <i class="bi bi-person-check"></i>
+                <div>
+                    <strong>Acompañamiento real</strong>
+                    <p> Un instructor que conoce tu progreso.</p>
+                </div>
+            </div>
+            <div class="beneficio">
+                <i class="bi bi-calendar-check"></i>
+                <div>
+                    <strong> Horarios que encajan</strong>
+                    <p>Opciones de mañana, tarde y sábado.</p>
+                </div>
+            </div>
+            <div class="beneficio">
+                <i class="bi bi-signpost"></i>
+                <div>
+                    <strong> Un plan claro desde el inicio</strong>
+                    <p>Horas, objetivos, y próximos pasos</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+</html>

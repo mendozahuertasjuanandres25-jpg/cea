@@ -72,7 +72,8 @@ body{
 }
 
 .menu li a:hover{
-transform: translate(-3px);
+transform: translateY(-3px);
+filter: brightness(1.2);
 }
 
 .login{
@@ -483,5 +484,295 @@ transform: translate(-3px);
 
   .pagina-perfil .pie-contenido {
     padding-top: 20px;
+  }
+}
+
+.pagina-registro .contenido {
+  display: flex;
+  flex-direction: column;
+}
+
+.pagina-registro .logo a {
+  display: inline-flex;
+}
+
+.registro {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5%;
+  align-items: stretch;
+  padding: 45px 5%;
+}
+
+/* Panel de bienvenida */
+.registro-panel {
+  background-color: var(--color-azul);
+  color: var(--color-blanco);
+  border-radius: 17px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.registro-panel .etiqueta {
+  color: var(--color-dorado);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.registro-panel .etiqueta span {
+  display: inline-block;
+  background-color: var(--color-dorado);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.registro-panel h1 {
+  color: var(--color-blanco);
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: bold;
+  line-height: 1.05;
+  margin: 8px 0 20px;
+}
+
+.registro-panel-texto {
+  max-width: 340px;
+  color: var(--color-blancomarfil);
+  opacity: 0.85;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.registro-ruta svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ruta-inicio {
+  fill: var(--color-azul);
+  stroke: var(--color-dorado);
+  stroke-width: 3;
+}
+
+.ruta-linea,
+.ruta-flecha {
+  fill: none;
+  stroke: var(--color-dorado);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.registro-ruta-etiquetas {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--color-blancomarfil);
+  opacity: 0.8;
+  font-size: 12px;
+}
+
+.registro-panel-pie {
+  border-top: 1px solid rgba(214, 179, 106, 0.4);
+  padding-top: 20px;
+}
+
+.registro-panel-pie small {
+  display: block;
+  color: var(--color-dorado);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.registro-panel-pie p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.registro-tarjeta {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-dorado);
+  border-radius: 17px;
+  box-shadow: 0 3px 12px rgba(214, 179, 106, 0.55);
+  padding: 32px 36px;
+  color: var(--color-azulnoche);
+}
+
+.registro-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--color-fondo);
+  border-radius: 9px;
+  margin-bottom: 28px;
+}
+
+.registro-tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--color-azul);
+  font-size: 14px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.registro-tab:hover {
+  color: var(--color-azulnoche);
+}
+
+.registro-tab.activo {
+  background-color: var(--color-blanco);
+  color: var(--color-azulnoche);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(7, 24, 47, 0.15);
+}
+
+.registro-tarjeta h2 {
+  color: var(--color-azulnoche);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: bold;
+  margin: 0 0 8px;
+}
+
+.registro-intro {
+  color: var(--color-azul);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.registro-tarjeta .form-label {
+  color: var(--color-azulnoche);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.registro-tarjeta .form-control {
+  background-color: var(--color-blancomarfil);
+  border: 1px solid #cfd8d4;
+  border-radius: 8px;
+  color: var(--color-azulnoche);
+  font-size: 14px;
+  padding: 12px 14px;
+}
+
+.registro-tarjeta .form-control::placeholder {
+  color: #7d8896;
+}
+
+.registro-tarjeta .form-control:focus {
+  border-color: var(--color-dorado);
+  box-shadow: 0 0 0 3px rgba(214, 179, 106, 0.3);
+}
+
+.registro-tarjeta .form-text {
+  color: var(--color-azul);
+  font-size: 12px;
+}
+
+.registro-terminos {
+  margin: 20px 0 22px;
+  font-size: 13px;
+  color: var(--color-azul);
+}
+
+.registro-terminos .form-check-input:checked {
+  background-color: var(--color-azul);
+  border-color: var(--color-azul);
+}
+
+.registro-terminos .form-check-input:focus {
+  border-color: var(--color-dorado);
+  box-shadow: 0 0 0 3px rgba(214, 179, 106, 0.3);
+}
+
+.registro-terminos a,
+.registro-cambio a {
+  color: var(--color-azul);
+  font-weight: 600;
+}
+
+.registro-terminos a:hover,
+.registro-cambio a:hover {
+  color: var(--color-azulnoche);
+}
+
+.registro-enviar {
+  width: 100%;
+  justify-content: space-between;
+  border: 0;
+  padding: 14px 18px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.registro-nota,
+.registro-cambio {
+  text-align: center;
+  color: var(--color-azul);
+  font-size: 12px;
+  margin: 16px 0 0;
+}
+
+.registro-cambio {
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+@media (max-width: 991.98px) {
+  .registro {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .registro-panel {
+    padding: 28px;
+  }
+
+  .registro-tarjeta {
+    padding: 26px 22px;
+  }
+}
+
+.registro-tarjeta .form-control:user-invalid {
+  border-color: #dc3545;
+}
+
+.registro-tarjeta .form-control:user-invalid ~ .invalid-feedback,
+.registro-terminos .form-check-input:user-invalid ~ .invalid-feedback {
+  display: block;
+}
+
+.registro-terminos .form-check-input:user-invalid {
+  border-color: #dc3545;
+}
+
+@media (max-width: 767.98px) {
+  .pagina-registro .navbar {
+    padding: 12px 20px;
+  }
+
+  .pagina-registro .menu {
+    display: none;
+  }
+
+  .pagina-registro .login {
+    position: static;
+  }
+
+  .pagina-registro .beneficios {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
   }
 }
