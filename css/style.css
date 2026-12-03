@@ -424,23 +424,29 @@ body.pagina-perfil .menu a {
 
 body.pagina-perfil .menu a:hover,
 body.pagina-perfil .menu a.activo {
-  color: #fff;
-  border-bottom-color: #d6b36a;
+  color: #10294b;
+  border-bottom-color: var(--color-dorado);
 }
 
 body.pagina-perfil .usuario {
-  color: #fff;
+  color: #10294b;
   font-size: 13px;
   padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
+  border: 1px solid var(--color-dorado);
+  border-radius: 6px;
   transition: background-color .2s ease, border-color .2s ease;
+}
+
+body.pagina-perfil .usuario {
+  color: #10294b;
+  background-color: var(--color-dorado);
+  border-color: var(--color-dorado);
 }
 
 body.pagina-perfil .usuario:hover {
   color: #fff;
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.7);
+  background-color: #b68a35;
+  border-color: #b68a35;
 }
 
 body.pagina-perfil .contenido {
@@ -560,7 +566,7 @@ body.pagina-perfil .btn-outline-cea:focus-visible,
 body.pagina-perfil .menu a:focus-visible,
 body.pagina-perfil .usuario:focus-visible,
 body.pagina-perfil .pie a:focus-visible {
-  outline: 3px solid #d6b36a;
+  outline: 3px solid var(--color-dorado);
   outline-offset: 3px;
 }
 
