@@ -389,8 +389,16 @@ body.pagina-perfil a {
 }
 
 body.pagina-perfil .barra {
-  background: var(--azul-oscuro);
+  background-color: var(--color-azul);
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-blanco);
+  font-size: 18px;
+  align-items: center;
   border-bottom: 1px solid var(--verde-linea);
+  padding: 15px 40px;
+  position: relative;
+  min-height: 55px;
   box-shadow: 0 4px 16px rgba(8, 31, 66, 0.12);
 }
 
