@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Completa tu perfil | CEA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="pagina-perfil">
+
+  <header class="barra">
+    <div class="container-xl d-flex align-items-center justify-content-between py-3">
+      <a href="../index.html" class="logo">
+        <img class="logo-marca" src="../img/logo_cea.png" alt="CEA">
+      </a>
+
+      <nav class="menu d-none d-md-flex gap-4">
+        <a href="#">Área personal</a>
+        <a href="#">Mi perfil</a>
+        <a href="#">Mis cursos</a>
+      </nav>
+
+      <a href="#" class="usuario">Ana · Alumno</a>
+    </div>
+  </header>
+
+  <main class="container-xl py-5">
+    <div class="contenido contenido-form">
+
+      <p class="ruta">E-01 · Usuarios y acceso / HU-01 · Alta — Completar perfil</p>
+
+      <h1 class="titulo">Completa tu perfil</h1>
+      <p class="subtitulo">Cuéntanos cómo contactarte y qué te gustaría aprender en Vía.</p>
+
+      <!-- progreso -->
+      <div class="pasos mt-4">
+        <div class="d-flex justify-content-between pasos-texto">
+          <span>1. Cuenta creada</span>
+          <strong>2. Completar perfil · Paso 2 de 2</strong>
+        </div>
+        <div class="progress pasos-barra" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- formulario -->
+      <form class="bloque tarjeta-form mt-4" action="#" method="post" novalidate>
+
+        <p class="aviso">* Campos obligatorios. No necesitamos documentos ni datos de pago.</p>
+
+        <h2 class="seccion">Datos personales y de contacto</h2>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label for="nombre" class="form-label">Nombre *</label>
+            <input type="text" class="form-control" id="nombre" name="nombre" value="Ana" required>
+          </div>
+          <div class="col-md-6">
+            <label for="apellidos" class="form-label">Apellidos *</label>
+            <input type="text" class="form-control" id="apellidos" name="apellidos" value="García López" required>
+          </div>
+          <div class="col-md-6">
+            <label for="correo" class="form-label">Correo electrónico *</label>
+            <input type="email" class="form-control" id="correo" name="correo" value="ana.garcia@example.com" required>
+          </div>
+          <div class="col-md-6">
+            <label for="telefono" class="form-label">Teléfono (opcional)</label>
+            <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Añade un número de contacto">
+          </div>
+        </div>
+
+        <h2 class="seccion">Tu formación</h2>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="curso" class="form-label">Curso / tipo de licencia de interés *</label>
+            <select class="form-select" id="curso" name="curso" required>
+              <option value="">Selecciona una opción</option>
+              <option value="b" selected>Automóvil · Licencia B</option>
+              <option value="a">Moto · Licencia A</option>
+              <option value="c">Camión · Licencia C</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="horario" class="form-label">Disponibilidad de horarios *</label>
+            <select class="form-select" id="horario" name="horario" required>
+              <option value="">Selecciona una opción</option>
+              <option value="manana">Lunes a viernes · Mañana</option>
+              <option value="tarde" selected>Lunes a viernes · Tarde</option>
+              <option value="sabado">Sábados</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="nota mt-3">
+          Preferencia: 16:00–18:00. Horario y categoría orientativos; la academia confirmará disponibilidad y equivalencia local.
+        </p>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mt-4">
+          <small class="texto-suave">Puedes editar estos datos más adelante.</small>
+          <button type="submit" class="btn btn-guardar">Guardar perfil</button>
+        </div>
+
+      </form>
+
+      <div class="estado mt-4" role="status">
+        <small>NOTAS DE ESTADO · WIREFRAME</small>
+        <p class="mb-0">Si falta un dato marcado con *: «Este campo es obligatorio». Tras guardar: «Perfil completado. Cambios guardados».</p>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="container-xl d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 py-4">
+      <small>© 2026 Vía · Academia conceptual.</small>
+      <small class="etiqueta-wire">Wireframe · Sin imágenes</small>
+      <small class="d-flex gap-3">
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Privacidad</a>
+      </small>
+    </div>
+  </footer>
+
+</body>
+</html>
