@@ -776,3 +776,208 @@ filter: brightness(1.2);
     gap: 14px;
   }
 }
+
+
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sesion {
+    color: var(--color-dorado);
+    font-size: 12px;
+  }
+
+  .pagina-login main{
+    display:flex;
+    justify-content: center;
+    align-items: stretch;
+    padding: 40px 5%;
+    gap: 50px;
+    max-width: 980px;
+    margin: 0 auto;
+
+  }
+  .pagina-login .presentacion{
+    background-color: var(--color-azul);
+    color: var(--color-blanco);
+    flex: 1; max-width: 440px;
+    padding: 30px;
+    border-radius: 17px;
+}
+
+.pequeño { 
+    font-size: 10px;
+    margin-bottom: 25px;
+    color: var(--color-blanco);
+}
+
+.presentacion h1 {
+    font-size: 34px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.descripcion {
+    color: var(--color-blanco);
+    font-size: 13px;
+    line-height: 22px;
+}
+
+.grafica {
+    margin-top: 45px;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.pagina-login .grafica svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.textos-grafica {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--color-blanco);
+}
+
+.presentacion hr {
+    border: 0;
+    border-top: 1px solid var(--color-dorado);
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.presentacion h3 {
+    font-size: 16px;
+    line-height: 23px;
+    font-weight: normal;
+}
+ 
+
+  .pagina-login .formulario {
+    background-color: var(--color-blanco);
+    flex: 1; max-width: 440px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px var(--color-dorado);
+
+  }
+
+  .opciones {
+    display: flex;
+    background-color: var(--color-dorado);
+    padding: 4px;
+    border-radius: 7px;
+    margin-bottom: 25px;
+
+  }
+
+  .opciones button {
+    width: 50%;
+    border: none;
+    padding: 10px;
+    background: none;
+    color: var(--color-azul);
+    cursor: pointer;
+  }
+
+  .opciones .activo {
+    background-color:var(--color-blanco);
+    color: var(--color-blanco);
+    
+
+  }
+
+  .formulario h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+  }
+
+  .subtitulo {
+    font-size: 12px;
+    color: var(--color-azul);
+    margin-bottom: 25px;
+  }
+
+  form label {
+    display:block;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+ form input[type="email"],
+form input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-azul);
+  border-radius: 5px;
+  margin-bottom: 18px;
+  outline: none;
+  font-size: 13px;
+}
+
+  form input:focus {
+    border-color: var(--color-azul);
+  }
+
+  .recordar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 11px;
+  }
+
+  .recordar label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+  }
+
+  .boton {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--color-azulnoche);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .pagina-login .registro {
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.boton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 20px;
+}
+.pagina-login .seguridad {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-azul);
+  margin-top: 15px;
+  margin-bottom: 0;
+}
+
+.recordar a,
+.registro a {
+  color: var(--color-azul); /* Para poner el tipo de color */
+  text-decoration: none;  /* Quita el subrayado azul por defecto */
+  font-weight: 200;       /* para que resalte como enlace */
+}
+
+.recordar a:hover,
+.registro a:hover {
+  text-decoration: underline; /* Muestra el subrayado solo al pasar el mouse */
+}
