@@ -4,18 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CEA</title>
+    <title>Iniciar Sesión - CEA</title>
     <!--CCS de bootstrap 5.3.3 desde url predeterminada -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
 
 </head>
-<body class="fondo-home">
+<body class="fondo-home pagina-login">
     <div class="contenido">
         <nav class="navbar">
             <div class="logo">
-            <img src="/img/logo_cea.png" alt="Logo CEA">
+            <img src="../img/logo_cea.png" alt="Logo CEA">
             </div>
             <ul class="menu">
                 <li><a>CURSOS Y LICENCIAS</a></li>
@@ -24,5 +24,97 @@
                 <li><a>CONTACTO</a></li>
             </ul>
             <div class="login">
-                <a href="#">Iniciar sesion<i class="bi bi-arrow-up-right"></i></a>
+                <a href="#">LOGIN<i class="bi bi-arrow-up-right"></i></a>
             </div>
+        </nav>
+       <main>
+        <section class="presentacion">
+            <p class="pequeño">Tu academia de conducción</p>
+            <h1> Cada paso te<br>
+                lleva más lejos.
+            </h1>
+            <p class="descripcion">
+                Retoma tu formación, organiza tus clases
+                y sigue avanzando con confianza.
+            </p>
+            <div class="grafica">
+                <svg viewBox="0 0 420 160" role="img" aria-label="Un camino que sube desde un primer paso hacia más independencia">
+                        <circle cx="10" cy="140" r="6" class="ruta-inicio"/>
+                        <path class="ruta-linea" d="M16 140 H170 C215 140 215 40 262 40 C300 40 340 24 400 20"/>
+                        <path class="ruta-flecha" d="M390 12 L402 20 L390 28"/>
+                </svg>
+
+                 <div class="textos-grafica">
+            <span>Un primer paso</span>
+            <span>Más independencia</span>
+        </div>
+    </div>
+               
+        <hr>
+            <p class="pequeño">A tu ritmo con nosotros</p>
+            <h3> No memorizas un camino.<br>
+                aprendes a conducir.
+            </h3>
+        </section>
+        <section class="formulario">
+            
+            <div class="registro-tabs" role="tablist">
+                    <a class="registro-tab role" role="tab" aria-selected="true" href="registro.html">Crear cuenta</a>
+                    <a class="registro-tab activo" = "tab" aria-selected="false" href="iniciosesion.html">Iniciar sesión</a>
+                </div>
+            <h2>Bienvenido usuario</h2>
+            <p class="subtitulo">
+                Entra a tu espacio y continúa donde lo dejaste.
+            </p>
+            <form>
+                <label>Correo electrónico</label>
+                <input type="email" placeholder="Introduce tu correo electronico" required>
+                <label>Contraseña</label>
+                <input type="password" placeholder="Introduce tu contraseña" required>
+                <div class="recordar">
+                    <label>
+                        <input type="checkbox">
+                        Recordarme
+                    </label>
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                </div>
+                <button type="submit" class="boton"><span>Iniciar sesión</span><span>→</span></button>
+            </form>
+            <p class="registro">
+                ¿Es tu primera vez aquí?
+                <a href="/pages/registrosesion.html">Crea tu cuenta</a> 
+            </p>
+            <hr>
+            <p class="seguridad">
+                🔒 Tu espacio es personal. Tus datos, también.
+            </p>
+        </section>
+       </main>
+
+        <footer class="beneficios">
+            <div class="beneficio">
+                <i class="bi bi-person-check"></i>
+                <div>
+                    <strong>Acompañamiento real</strong>
+                    <p> Un instructor que conoce tu progreso.</p>
+                </div>
+            </div>
+            <div class="beneficio">
+                <i class="bi bi-calendar-check"></i>
+                <div>
+                    <strong> Horarios que encajan</strong>
+                    <p>Opciones de mañana, tarde y sábado.</p>  
+                </div>
+            </div>
+            <div class="beneficio">
+                <i class="bi bi-signpost"></i>
+                <div>
+                    <strong> Un plan claro desde el inicio</strong>
+                    <p>Horas, objetivos, y próximos pasos</p>
+                </div>
+            </div>
+        </footer>
+        
+    </div>
+</body>
+</html>
