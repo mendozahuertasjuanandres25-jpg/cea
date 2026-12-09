@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar contraseña | CEA</title>
+    <!--CCS de bootstrap 5.3.3 desde url predeterminada -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="fondo-home pagina-recuperar">
+    <div class="contenido">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html"><img src="../img/logo_cea.png" alt="Logo CEA"></a>
+            </div>
+            <ul class="menu">
+                <li><a>CURSOS Y LICENCIAS</a></li>
+                <li><a>NUESTRO EQUIPO</a></li>
+                <li><a>CÓMO INSCRIBIRTE</a></li>
+                <li><a>CONTACTO</a></li>
+            </ul>
+            <div class="login">
+                <a href="iniciosesion.html">LOGIN<i class="bi bi-arrow-up-right"></i></a>
+            </div>
+        </nav>
+
+        <main class="recuperar">
+            <div class="recuperar-columna">
+                <p class="recuperar-ruta">E-01 · Usuarios y acceso / HU-01 · Alta — Recuperar contraseña</p>
+
+                <a href="iniciosesion.html" class="recuperar-volver">
+                    <i class="bi bi-arrow-left"></i> Volver a iniciar sesión
+                </a>
+
+                <section class="recuperar-tarjeta">
+                    <h1>Recupera tu contraseña</h1>
+                    <p class="recuperar-intro">Escribe tu correo y te enviaremos un enlace para crear una contraseña nueva.</p>
+
+                    <form action="#enviado" method="get">
+                        <label for="correo" class="form-label">Correo electrónico *</label>
+                        <input type="email" class="form-control" id="correo" placeholder="nombre@correo.com" autocomplete="email" required>
+                        <div class="invalid-feedback">Escribe un correo electrónico válido.</div>
+                        <p class="form-text">* Campo obligatorio.</p>
+
+                        <button type="submit" class="btn-curso recuperar-enviar">Enviar enlace</button>
+                    </form>
+                </section>
+
+                <!-- Se muestra solo al enviar el formulario con un correo válido (:target) -->
+                <div class="recuperar-estado" id="enviado" role="status">
+                    <small>ESTADO TRAS ENVIAR</small>
+                    <p>Si existe una cuenta asociada a este correo, recibirás un enlace para restablecer tu contraseña. Revisa también la carpeta de spam.</p>
+                </div>
+
+                <p class="recuperar-nota">Formulario ilustrativo · Sin envío real de datos.</p>
+            </div>
+        </main>
+
+        <footer class="beneficios">
+            <div class="beneficio">
+                <i class="bi bi-person-check"></i>
+                <div>
+                    <strong>Acompañamiento real</strong>
+                    <p> Un instructor que conoce tu progreso.</p>
+                </div>
+            </div>
+            <div class="beneficio">
+                <i class="bi bi-calendar-check"></i>
+                <div>
+                    <strong> Horarios que encajan</strong>
+                    <p>Opciones de mañana, tarde y sábado.</p>
+                </div>
+            </div>
+            <div class="beneficio">
+                <i class="bi bi-signpost"></i>
+                <div>
+                    <strong> Un plan claro desde el inicio</strong>
+                    <p>Horas, objetivos, y próximos pasos</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
