@@ -15,7 +15,7 @@
     <div class="contenido">
         <nav class="navbar">
             <div class="logo">
-            <img src="../img/logo_cea.png" alt="Logo CEA">
+            <a href="../index.html"><img src="../img/logo_cea.png" alt="Logo CEA"></a>
             </div>
             <ul class="menu">
                 <li><a>CURSOS Y LICENCIAS</a></li>
@@ -24,7 +24,7 @@
                 <li><a>CONTACTO</a></li>
             </ul>
             <div class="login">
-                <a href="#">LOGIN<i class="bi bi-arrow-up-right"></i></a>
+                <a href="iniciosesion.html">LOGIN<i class="bi bi-arrow-up-right"></i></a>
             </div>
         </nav>
        <main>
@@ -59,14 +59,14 @@
         <section class="formulario">
             
             <div class="registro-tabs" role="tablist">
-                    <a class="registro-tab role" role="tab" aria-selected="true" href="/pages/registro sesion.html">Crear cuenta</a>
-                    <a class="registro-tab activo" = "tab" aria-selected="false" href="/pages/iniciosesion.html">Iniciar sesión</a>
+                    <a class="registro-tab" role="tab" aria-selected="false" href="registro%20sesion.html">Crear cuenta</a>
+                    <a class="registro-tab activo" role="tab" aria-selected="true" href="iniciosesion.html">Iniciar sesión</a>
                 </div>
             <h2>Bienvenido usuario</h2>
             <p class="subtitulo">
                 Entra a tu espacio y continúa donde lo dejaste.
             </p>
-            <form>
+            <form action="perfil.html" method="get">
                 <label>Correo electrónico</label>
                 <input type="email" placeholder="Introduce tu correo electronico" required>
                 <label>Contraseña</label>
@@ -76,13 +76,13 @@
                         <input type="checkbox">
                         Recordarme
                     </label>
-                    <a href="#">¿Olvidaste tu contraseña?</a>
+                    <a href="recuperar_contraseña.html">¿Olvidaste tu contraseña?</a>
                 </div>
                 <button type="submit" class="boton"><span>Iniciar sesión</span><span>→</span></button>
             </form>
             <p class="registro">
                 ¿Es tu primera vez aquí?
-                <a href="/pages/registrosesion.html">Crea tu cuenta</a> 
+                <a href="registro%20sesion.html">Crea tu cuenta</a> 
             </p>
             <hr>
             <p class="seguridad">
