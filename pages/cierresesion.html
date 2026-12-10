@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEA - Cerrar sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="fondo-home pagina-cierre">
+    <div class="contenido">
+        <nav class="navbar" aria-label="Navegación personal">
+            <div class="logo">
+                <a href="../index.html"><img src="../img/logo_cea.png" alt="CEA Academia de conducción"></a>
+            </div>
+            <ul class="menu" id="menu-personal">
+                <li><a href="#area-personal" aria-current="page">Área personal</a></li>
+                <li><a href="perfil.html">Mi perfil</a></li>
+                <li><a href="mis-cursos.html">Mis cursos</a></li>
+            </ul>
+            <div class="login" id="usuario-personal">
+                <a href="perfil.html"><i class="bi bi-person-circle" aria-hidden="true"></i> Juanito · Alumno</a>
+            </div>
+            <div class="login" id="acceso-publico" hidden>
+                <a href="login.html">Iniciar sesión <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+        </nav>
+
+        <main class="cierre-contenido">
+            <section id="area-personal" aria-labelledby="titulo-area">
+                <p class="cierre-ruta">Usuarios y acceso <span aria-hidden="true">/</span> Cierre de sesión</p>
+                <h1 id="titulo-area">Mi área personal</h1>
+                <p class="cierre-descripcion">Juanito, aquí puedes consultar tu información y tus preferencias de formación.</p>
+                <article class="cierre-tarjeta">
+                    <div class="cierre-avatar" aria-hidden="true">J</div>
+                    <div class="cierre-datos">
+                        <h2>Juanito</h2>
+                        <span class="cierre-rol">Alumno</span>
+                        <p>Automóvil · Licencia B · Lunes a viernes, 16:00–18:00</p>
+                    </div>
+                    <button type="button" class="cierre-btn cierre-btn-secundario" id="abrir-cierre">
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión
+                    </button>
+                </article>
+            </section>
+
+            <section class="cierre-final" id="sesion-finalizada" hidden aria-labelledby="titulo-final">
+                <div class="cierre-icono cierre-icono-exito" aria-hidden="true">✓</div>
+                <span class="cierre-etiqueta">SESIÓN FINALIZADA</span>
+                <h1 id="titulo-final" tabindex="-1">Has cerrado sesión</h1>
+                <p>Has salido de tu cuenta en este dispositivo. Para volver a tu área personal, inicia sesión de nuevo.</p>
+                <a class="cierre-btn cierre-btn-principal" href="login.html">Volver a iniciar sesión <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                <a class="cierre-volver" href="../index.html">Volver al inicio</a>
+            </section>
+        </main>
+
+        <dialog class="cierre-modal" id="modal-cierre" aria-labelledby="titulo-modal" aria-describedby="descripcion-modal">
+            <div class="cierre-modal-interior">
+                <div class="cierre-icono" aria-hidden="true"><i class="bi bi-box-arrow-right"></i></div>
+                <span class="cierre-etiqueta">CONFIRMACIÓN DE CIERRE DE SESIÓN</span>
+                <h2 id="titulo-modal">¿Quieres cerrar sesión?</h2>
+                <p id="descripcion-modal">Saldrás de tu cuenta en este dispositivo. Para volver a tu área personal tendrás que iniciar sesión de nuevo.</p>
+                <div class="cierre-acciones">
+                    <button type="button" class="cierre-btn cierre-btn-secundario" id="cancelar-cierre" autofocus>Cancelar</button>
+                    <button type="button" class="cierre-btn cierre-btn-principal" id="confirmar-cierre">Cerrar sesión <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+                </div>
+            </div>
+        </dialog>
+    </div>
+    <script>
+        const modal = document.getElementById('modal-cierre');
+        const abrir = document.getElementById('abrir-cierre');
+        const cancelar = document.getElementById('cancelar-cierre');
+        const confirmar = document.getElementById('confirmar-cierre');
+
+        abrir.addEventListener('click', () => modal.showModal());
+        cancelar.addEventListener('click', () => modal.close());
+        modal.addEventListener('close', () => {
+            if (!document.getElementById('area-personal').hidden) abrir.focus();
+        });
+        confirmar.addEventListener('click', () => {
+            // Demostración visual. En producción, cerrar la sesión en el servidor
+            // y mostrar el estado final únicamente si el servidor confirma el cierre.
+            document.getElementById('area-personal').hidden = true;
+            document.getElementById('menu-personal').hidden = true;
+            document.getElementById('usuario-personal').hidden = true;
+            document.getElementById('acceso-publico').hidden = false;
+            document.getElementById('sesion-finalizada').hidden = false;
+            modal.close();
+            document.getElementById('titulo-final').focus();
+        });
+        modal.showModal();
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEA - Restablecer contraseña</title>
+    <!--CCS de bootstrap 5.3.3 desde url predeterminada -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+
+</head>
+<body class="fondo-home pagina-recuperacion">
+    <div class="contenido">
+        <nav class="navbar">
+            <div class="logo">
+            <img src="../img/logo_cea.png" alt="Logo CEA">
+            </div>
+            <ul class="menu">
+                <li><a href="#">CURSOS Y LICENCIAS</a></li>
+                <li><a href="#">NUESTRO EQUIPO</a></li>
+                <li><a href="#">CÓMO INSCRIBIRTE</a></li>
+                <li><a href="#">CONTACTO</a></li>
+            </ul>
+            <div class="login">
+                <a href="#">
+                    Iniciar sesión
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+            </div>
+        </nav>
+        <main class="recuperacion-contraseña">
+            <div class="ruta-recuperacion">
+
+                <span> Usuarios y acceso</span>
+                <span> Restablecer contraseña</span>
+            </div>
+            <a href="#" class="volver-login">
+                <i class="bi bi-arrow-left"></i>
+                        Volver a iniciar sesión
+            </a>
+            <section class="formulario-recuperacion">
+                <h1>Crea una contraseña nueva</h1>
+
+                <p class="descripcion-recuperacion">
+                    Elige una contraseña para volver a acceder a tu cuenta.
+                </p>
+
+                <form action="#" method="post">
+
+                    <div class="campo-recuperacion">
+                        <label for="nueva-password">
+                            Contraseña nueva *
+                        </label>
+                        <input 
+                        type="password"
+                        id="nueva-password"
+                        name="nueva-password"
+                        placeholder="Escribe tu nueva contraseña"
+                        minlength="8"
+                        required
+                        >
+
+                        <small>
+                        Usa al menos 8 caracteres. Evita usar tu nombre o correo. 
+                        </small>
+                    </div>
+
+                    <div class="campo-recuperacion">
+                        <label for="confirmar-password">
+                            Confirmar contraseña*
+                        </label>
+                        <input
+                        type="password"
+                        id="confirmar-password"
+                        name="confirmar-password"
+                        placeholder="Repite tu nueva contraseña"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                        >
+                        <small>
+                        * Los dos campos son obligatorios.
+                        </small>
+                    </div>
+
+                    <button type="submit" class="btn-guardar-password">
+                        <i class="bi bi-shield-lock"></i>
+                            Guardar contraseña
+                        <i class="bi bi-arrow-right"></i>
+                    </button>  
+                </form>
+            </section>
+
+            <div class="mensaje-validacion">
+                <strong>
+                    Las contraseñas no coinciden. Revisa ambos campos antes de guardar.
+                </strong>
+            </div>
+
+            <div class="mensaje-exito">
+                <strong>Contraseña actualizada. Ya puedes iniciar sesión con tu nueva contraseña.</strong>
+            </div>
+
+            <a href="#" class="enlace-iniciar">
+                Ir a iniciar sesión
+                <i class="bi bi-arrow-right"></i>
+            </a>
+            <p class="nota-recuperacion">
+
+            </p>
+            
+        </main>
+        <footer class="beneficios">
+            <div class="beneficio">
+                <i class="bi bi-person-check"></i>
+                <div>
+                    <strong>Acompañamiento real</strong>
+                    <p> Un instructor que conoce tu progreso.</p>
+                </div>
+            </div>
+            <div class="beneficio">
+                <i class="bi bi-calendar-check"></i>
+                <div>
+                    <strong> Horarios que encajan</strong>
+                    <p>Opciones de mañana, tarde y sábado.</p>
+                </div>
+            </div>
+            <div class="beneficio">
+                <i class="bi bi-signpost"></i>
+                <div>
+                    <strong> Un plan claro desde el inicio</strong>
+                    <p>Horas, objetivos, y próximos pasos</p>
+                </div>
+            </div>
+        </footer>
+        
+    </div>
+</body>
+</html>
