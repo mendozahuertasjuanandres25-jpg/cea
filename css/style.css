@@ -1159,8 +1159,11 @@ form input[type="password"] {
   .recuperar-tarjeta {
     padding: 26px 22px;
   }
+}
+
 /*========================================
 RESTABLECER CONTRASEÑA
+========================================*/
 
 .pagina-recuperacion .contenido{
   display:flex;
@@ -1305,14 +1308,15 @@ RESTABLECER CONTRASEÑA
 
 .mensaje-validacion p,
 .mensaje-exito p{
-  color: var(--color-azul) ;
-  font: 11px;
+  color: var(--color-azul);
+  font-size: 11px;
   line-height: 1.5;
   margin: 0;
 }
 
-/*=========
-modernización
+/*========================================
+MODERNIZACIÓN
+========================================*/
 /* BASE COMPARTIDA */
 .contenido:has(> .principal, > .recuperacion-contraseña) {
   --cea-texto: #10294b;
@@ -1966,5 +1970,4 @@ modernización
 @media (prefers-reduced-motion: reduce) {
   .pagina-cierre .cierre-modal[open] { animation: none; }
   .pagina-cierre .cierre-btn { transition: none; }
-}
 }
