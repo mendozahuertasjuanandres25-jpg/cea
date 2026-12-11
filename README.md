@@ -53,6 +53,7 @@ CEA/
 │   ├── login.html
 │   ├── perfil.html
 │   ├── usuarios.html
+│   ├── roles.html
 │   ├── matricula.html
 │   ├── documentos.html
 │   └── pagos.html
@@ -76,7 +77,8 @@ CEA/
 | Inicio | `index.html` | Entrada a la plataforma y navegación a los módulos disponibles |
 | Acceso | `pages/login.html` | Estructura de la pantalla de inicio de sesión; sin autenticación real |
 | Perfil | `pages/perfil.html` | Punto de partida para la sección de perfil |
-| Usuarios y roles | `pages/usuarios.html` | Punto de partida para la administración de usuarios y roles |
+| Usuarios y roles | `pages/usuarios.html` | Administración de usuarios (rol Administrador): listado, filtros, crear y editar con validación de nombre y correo, asignar rol y eliminar; solo HTML y CSS, sin persistencia |
+| Usuarios y roles | `pages/roles.html` | Matriz de roles y permisos y panel para gestionar el alcance de cada rol; solo HTML y CSS, sin persistencia |
 | Matrícula | `pages/matricula.html` | Punto de partida para el módulo de matrícula |
 | Documentos | `pages/documentos.html` | Punto de partida para la consulta y gestión de documentos |
 | Pagos | `pages/pagos.html` | Punto de partida para el módulo de pagos; sin procesamiento de transacciones |
