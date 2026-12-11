@@ -1,21 +1,507 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Usuarios y roles | CEA Vía</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEA - Administración de usuarios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
 </head>
-<body>
-  <header class="site-header"><nav class="navbar container" aria-label="Navegación principal"><a class="navbar-brand brand" href="../index.html">CEA <span>Vía</span></a><a class="nav-link" href="../index.html">Inicio</a></nav></header>
-  <main class="container page-container">
-    <section class="placeholder-card">
-      <p class="eyebrow">Módulo</p>
-      <h1>Usuarios y roles</h1>
-      <p>Esta sección queda preparada para definir su contenido después de validar las pantallas y el flujo en Figma.</p>
-    </section>
-  </main>
-  <footer class="site-footer"><div class="container"><p class="mb-0">CEA Vía · Proyecto académico en desarrollo</p></div></footer>
+<!--
+    Página solo con HTML y CSS (sin JavaScript):
+    - Las ventanas se abren con enlaces #ancla (:target).
+    - Eliminar marca una casilla oculta dentro del botón de confirmar; el CSS (:has) oculta la fila
+      y actualiza el contador. Al recargar la página la tabla vuelve a su estado inicial.
+    - Las validaciones son nativas de HTML (required, type="email", pattern) y los mensajes
+      se muestran con :user-invalid.
+-->
+<body class="fondo-home pagina-admin">
+    <div class="contenido">
+        <nav class="navbar" aria-label="Navegación de administración">
+            <div class="logo">
+                <a href="../index.html"><img src="../img/logo_cea.png" alt="CEA Academia de conducción"></a>
+            </div>
+            <ul class="menu">
+                <li><a href="usuarios.html">Administración</a></li>
+                <li><a href="usuarios.html" aria-current="page">Usuarios</a></li>
+                <li><a href="roles.html">Roles y permisos</a></li>
+            </ul>
+            <div class="login">
+                <a href="#"><i class="bi bi-person-circle" aria-hidden="true"></i> Lucía · Administrador</a>
+            </div>
+        </nav>
+
+        <main class="admin-contenido admin-usuarios">
+            <p class="admin-ruta">E-01 · Usuarios y acceso <span aria-hidden="true">/</span> HU-01 · Alta — Administración de usuarios</p>
+
+            <nav class="admin-pestanas" aria-label="Secciones de administración">
+                <a href="usuarios.html" aria-current="page"><i class="bi bi-people" aria-hidden="true"></i> Usuarios</a>
+                <a href="roles.html"><i class="bi bi-shield-lock" aria-hidden="true"></i> Roles y permisos</a>
+            </nav>
+
+            <div class="admin-encabezado">
+                <div>
+                    <h1>Administración de usuarios</h1>
+                    <p class="admin-descripcion">Consulta cuentas, actualiza sus datos y gestiona el acceso a la academia.</p>
+                </div>
+                <a href="#modal-crear" class="admin-btn admin-btn-principal">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i> Crear usuario
+                </a>
+            </div>
+
+            <form class="admin-filtros" role="search" action="usuarios.html" method="get">
+                <div class="admin-campo admin-campo-busqueda">
+                    <label for="buscar">Buscar usuario</label>
+                    <div class="admin-input-icono">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="search" id="buscar" name="buscar" class="form-control" placeholder="Buscar por nombre o correo">
+                    </div>
+                </div>
+                <div class="admin-campo">
+                    <label for="filtro-rol">Rol</label>
+                    <select id="filtro-rol" name="rol" class="form-select">
+                        <option value="">Todos los roles</option>
+                        <option>Alumno</option>
+                        <option>Instructor</option>
+                        <option>Administrador</option>
+                    </select>
+                </div>
+                <div class="admin-campo">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado" name="estado" class="form-select">
+                        <option value="">Todos los estados</option>
+                        <option>Activo</option>
+                        <option>Inactivo</option>
+                    </select>
+                </div>
+                <button type="submit" class="admin-btn admin-btn-secundario">Aplicar filtros</button>
+
+                <div class="admin-resumen">
+                    <p>Datos ficticios de ejemplo</p>
+                    <button type="reset" class="admin-enlace">Limpiar filtros</button>
+                </div>
+            </form>
+
+            <section class="admin-tarjeta admin-tabla-contenedor" aria-label="Listado de usuarios">
+                <table class="admin-tabla">
+                    <thead>
+                        <tr>
+                            <th scope="col">Nombre</th>
+                            <th scope="col">Correo electrónico</th>
+                            <th scope="col">Rol</th>
+                            <th scope="col">Estado</th>
+                            <th scope="col">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="fila-ana">
+                            <td data-titulo="Nombre">Ana García López</td>
+                            <td data-titulo="Correo">ana.garcia@example.com</td>
+                            <td data-titulo="Rol">Alumno</td>
+                            <td data-titulo="Estado"><span class="admin-insignia activo">Activo</span></td>
+                            <td class="admin-celda-acciones">
+                                <a href="#editar-ana" class="admin-enlace">Editar</a>
+                                <a href="#rol-ana" class="admin-enlace">Asignar rol</a>
+                                <a href="#eliminar-ana" class="admin-enlace admin-enlace-peligro">Eliminar</a>
+                            </td>
+                        </tr>
+                        <tr id="fila-carlos">
+                            <td data-titulo="Nombre">Carlos Méndez</td>
+                            <td data-titulo="Correo">carlos.mendez@example.com</td>
+                            <td data-titulo="Rol">Instructor</td>
+                            <td data-titulo="Estado"><span class="admin-insignia activo">Activo</span></td>
+                            <td class="admin-celda-acciones">
+                                <a href="#editar-carlos" class="admin-enlace">Editar</a>
+                                <a href="#rol-carlos" class="admin-enlace">Asignar rol</a>
+                                <a href="#eliminar-carlos" class="admin-enlace admin-enlace-peligro">Eliminar</a>
+                            </td>
+                        </tr>
+                        <tr id="fila-lucia">
+                            <td data-titulo="Nombre">Lucía Torres <span class="admin-tu">Tú</span></td>
+                            <td data-titulo="Correo">lucia.torres@example.com</td>
+                            <td data-titulo="Rol">Administrador</td>
+                            <td data-titulo="Estado"><span class="admin-insignia activo">Activo</span></td>
+                            <td class="admin-celda-acciones">
+                                <a href="#editar-lucia" class="admin-enlace">Editar</a>
+                                <a href="#rol-lucia" class="admin-enlace">Asignar rol</a>
+                                <span class="admin-enlace admin-enlace-inactivo" title="No puedes eliminar tu propia cuenta">Eliminar</span>
+                            </td>
+                        </tr>
+                        <tr id="fila-diego">
+                            <td data-titulo="Nombre">Diego Ruiz</td>
+                            <td data-titulo="Correo">diego.ruiz@example.com</td>
+                            <td data-titulo="Rol">Alumno</td>
+                            <td data-titulo="Estado"><span class="admin-insignia inactivo">Inactivo</span></td>
+                            <td class="admin-celda-acciones">
+                                <a href="#editar-diego" class="admin-enlace">Editar</a>
+                                <a href="#rol-diego" class="admin-enlace">Asignar rol</a>
+                                <a href="#eliminar-diego" class="admin-enlace admin-enlace-peligro">Eliminar</a>
+                            </td>
+                        </tr>
+                        <tr id="fila-elena">
+                            <td data-titulo="Nombre">Elena Morales</td>
+                            <td data-titulo="Correo">elena.morales@example.com</td>
+                            <td data-titulo="Rol">Instructor</td>
+                            <td data-titulo="Estado"><span class="admin-insignia activo">Activo</span></td>
+                            <td class="admin-celda-acciones">
+                                <a href="#editar-elena" class="admin-enlace">Editar</a>
+                                <a href="#rol-elena" class="admin-enlace">Asignar rol</a>
+                                <a href="#eliminar-elena" class="admin-enlace admin-enlace-peligro">Eliminar</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <div class="admin-paginacion">
+                <p class="admin-contador"><span class="visually-hidden">Usuarios en la lista</span></p>
+                <nav aria-label="Paginación">
+                    <span class="admin-enlace admin-enlace-inactivo">Anterior</span>
+                    <span class="admin-pagina-actual" aria-current="page">1</span>
+                    <span class="admin-enlace admin-enlace-inactivo">Siguiente</span>
+                </nav>
+            </div>
+
+            <!-- Mensajes de estado -->
+            <div class="admin-estado admin-estado-exito" id="cambios-guardados" role="status">
+                <span class="admin-etiqueta">CAMBIOS GUARDADOS</span>
+                <p>Los datos de la cuenta se han guardado correctamente.</p>
+            </div>
+            <div class="admin-estado admin-estado-exito admin-estado-eliminado" role="status">
+                <span class="admin-etiqueta">USUARIO ELIMINADO</span>
+                <p>La cuenta se ha eliminado de la lista. El usuario ya no podrá iniciar sesión.</p>
+            </div>
+            <div class="admin-estado admin-estado-guia">
+                <span class="admin-etiqueta">ESTADOS DE GESTIÓN</span>
+                <p>Tras crear, editar o asignar un rol: «Cambios guardados». Antes de eliminar: «¿Eliminar esta cuenta? Esta acción no se puede deshacer». Tu propia cuenta no se puede eliminar.</p>
+            </div>
+
+            <p class="admin-aviso"><i class="bi bi-lock" aria-hidden="true"></i> Área reservada al rol Administrador. Alumno e Instructor no tienen acceso a la gestión de usuarios o roles.</p>
+        </main>
+
+        <footer class="admin-pie">
+            <small>© 2026 CEA · Tu formación, paso a paso.</small>
+            <small class="admin-pie-enlaces">
+                <a href="#">Términos y condiciones</a>
+                <a href="#">Privacidad</a>
+            </small>
+        </footer>
+    </div>
+
+    <!-- =================== CREAR USUARIO =================== -->
+    <div class="admin-modal" id="modal-crear" role="dialog" aria-modal="true" aria-labelledby="titulo-crear">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">NUEVA CUENTA</span>
+            <h2 id="titulo-crear">Crear usuario</h2>
+            <p>Todos los campos son obligatorios.</p>
+            <div class="admin-campo">
+                <label for="nombre-nuevo">Nombre completo</label>
+                <input type="text" id="nombre-nuevo" class="form-control" placeholder="Ej. María Pérez Gómez" required minlength="3" maxlength="80" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' ]*" title="Solo letras y espacios, mínimo 3 caracteres" autocomplete="off">
+                <small class="admin-error">Escribe el nombre completo: solo letras y espacios, mínimo 3 caracteres.</small>
+            </div>
+            <div class="admin-campo">
+                <label for="correo-nuevo">Correo electrónico</label>
+                <input type="email" id="correo-nuevo" class="form-control" placeholder="nombre@dominio.com" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Correo con formato nombre@dominio.com" autocomplete="off">
+                <small class="admin-error">Escribe un correo válido, por ejemplo nombre@dominio.com.</small>
+            </div>
+            <div class="admin-campo">
+                <label for="rol-nuevo">Rol</label>
+                <select id="rol-nuevo" class="form-select" required>
+                    <option value="" selected disabled>Selecciona un rol</option>
+                    <option>Alumno</option>
+                    <option>Instructor</option>
+                    <option>Administrador</option>
+                </select>
+                <small class="admin-error">Selecciona un rol para la cuenta.</small>
+            </div>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Crear usuario</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- =================== EDITAR (uno por usuario) =================== -->
+    <div class="admin-modal" id="editar-ana" role="dialog" aria-modal="true" aria-labelledby="titulo-editar-ana">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">EDITAR CUENTA</span>
+            <h2 id="titulo-editar-ana">Editar usuario</h2>
+            <div class="admin-campo">
+                <label for="nombre-ana">Nombre completo</label>
+                <input type="text" id="nombre-ana" class="form-control" value="Ana García López" required minlength="3" maxlength="80" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' ]*" title="Solo letras y espacios, mínimo 3 caracteres" autocomplete="off">
+                <small class="admin-error">Escribe el nombre completo: solo letras y espacios, mínimo 3 caracteres.</small>
+            </div>
+            <div class="admin-campo">
+                <label for="correo-ana">Correo electrónico</label>
+                <input type="email" id="correo-ana" class="form-control" value="ana.garcia@example.com" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Correo con formato nombre@dominio.com" autocomplete="off">
+                <small class="admin-error">Escribe un correo válido, por ejemplo nombre@dominio.com.</small>
+            </div>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-modal" id="editar-carlos" role="dialog" aria-modal="true" aria-labelledby="titulo-editar-carlos">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">EDITAR CUENTA</span>
+            <h2 id="titulo-editar-carlos">Editar usuario</h2>
+            <div class="admin-campo">
+                <label for="nombre-carlos">Nombre completo</label>
+                <input type="text" id="nombre-carlos" class="form-control" value="Carlos Méndez" required minlength="3" maxlength="80" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' ]*" title="Solo letras y espacios, mínimo 3 caracteres" autocomplete="off">
+                <small class="admin-error">Escribe el nombre completo: solo letras y espacios, mínimo 3 caracteres.</small>
+            </div>
+            <div class="admin-campo">
+                <label for="correo-carlos">Correo electrónico</label>
+                <input type="email" id="correo-carlos" class="form-control" value="carlos.mendez@example.com" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Correo con formato nombre@dominio.com" autocomplete="off">
+                <small class="admin-error">Escribe un correo válido, por ejemplo nombre@dominio.com.</small>
+            </div>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-modal" id="editar-lucia" role="dialog" aria-modal="true" aria-labelledby="titulo-editar-lucia">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">EDITAR CUENTA</span>
+            <h2 id="titulo-editar-lucia">Editar usuario</h2>
+            <div class="admin-campo">
+                <label for="nombre-lucia">Nombre completo</label>
+                <input type="text" id="nombre-lucia" class="form-control" value="Lucía Torres" required minlength="3" maxlength="80" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' ]*" title="Solo letras y espacios, mínimo 3 caracteres" autocomplete="off">
+                <small class="admin-error">Escribe el nombre completo: solo letras y espacios, mínimo 3 caracteres.</small>
+            </div>
+            <div class="admin-campo">
+                <label for="correo-lucia">Correo electrónico</label>
+                <input type="email" id="correo-lucia" class="form-control" value="lucia.torres@example.com" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Correo con formato nombre@dominio.com" autocomplete="off">
+                <small class="admin-error">Escribe un correo válido, por ejemplo nombre@dominio.com.</small>
+            </div>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-modal" id="editar-diego" role="dialog" aria-modal="true" aria-labelledby="titulo-editar-diego">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">EDITAR CUENTA</span>
+            <h2 id="titulo-editar-diego">Editar usuario</h2>
+            <div class="admin-campo">
+                <label for="nombre-diego">Nombre completo</label>
+                <input type="text" id="nombre-diego" class="form-control" value="Diego Ruiz" required minlength="3" maxlength="80" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' ]*" title="Solo letras y espacios, mínimo 3 caracteres" autocomplete="off">
+                <small class="admin-error">Escribe el nombre completo: solo letras y espacios, mínimo 3 caracteres.</small>
+            </div>
+            <div class="admin-campo">
+                <label for="correo-diego">Correo electrónico</label>
+                <input type="email" id="correo-diego" class="form-control" value="diego.ruiz@example.com" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Correo con formato nombre@dominio.com" autocomplete="off">
+                <small class="admin-error">Escribe un correo válido, por ejemplo nombre@dominio.com.</small>
+            </div>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-modal" id="editar-elena" role="dialog" aria-modal="true" aria-labelledby="titulo-editar-elena">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">EDITAR CUENTA</span>
+            <h2 id="titulo-editar-elena">Editar usuario</h2>
+            <div class="admin-campo">
+                <label for="nombre-elena">Nombre completo</label>
+                <input type="text" id="nombre-elena" class="form-control" value="Elena Morales" required minlength="3" maxlength="80" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ' ]*" title="Solo letras y espacios, mínimo 3 caracteres" autocomplete="off">
+                <small class="admin-error">Escribe el nombre completo: solo letras y espacios, mínimo 3 caracteres.</small>
+            </div>
+            <div class="admin-campo">
+                <label for="correo-elena">Correo electrónico</label>
+                <input type="email" id="correo-elena" class="form-control" value="elena.morales@example.com" required maxlength="120" pattern="[^@\s]+@[^@\s]+\.[A-Za-z]{2,}" title="Correo con formato nombre@dominio.com" autocomplete="off">
+                <small class="admin-error">Escribe un correo válido, por ejemplo nombre@dominio.com.</small>
+            </div>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- =================== ASIGNAR ROL (uno por usuario) =================== -->
+    <div class="admin-modal" id="rol-ana" role="dialog" aria-modal="true" aria-labelledby="titulo-rol-ana">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">ASIGNAR ROL</span>
+            <h2 id="titulo-rol-ana">Asignar rol</h2>
+            <p>Ana García López · ana.garcia@example.com</p>
+            <div class="admin-campo">
+                <label for="nuevo-rol-ana">Rol</label>
+                <select id="nuevo-rol-ana" class="form-select" required>
+                    <option selected>Alumno</option>
+                    <option>Instructor</option>
+                    <option>Administrador</option>
+                </select>
+            </div>
+            <p class="admin-nota">Consulta qué puede hacer cada rol en <a href="roles.html">Roles y permisos</a>.</p>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Asignar rol</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-modal" id="rol-carlos" role="dialog" aria-modal="true" aria-labelledby="titulo-rol-carlos">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">ASIGNAR ROL</span>
+            <h2 id="titulo-rol-carlos">Asignar rol</h2>
+            <p>Carlos Méndez · carlos.mendez@example.com</p>
+            <div class="admin-campo">
+                <label for="nuevo-rol-carlos">Rol</label>
+                <select id="nuevo-rol-carlos" class="form-select" required>
+                    <option>Alumno</option>
+                    <option selected>Instructor</option>
+                    <option>Administrador</option>
+                </select>
+            </div>
+            <p class="admin-nota">Consulta qué puede hacer cada rol en <a href="roles.html">Roles y permisos</a>.</p>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Asignar rol</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-modal" id="rol-lucia" role="dialog" aria-modal="true" aria-labelledby="titulo-rol-lucia">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">ASIGNAR ROL</span>
+            <h2 id="titulo-rol-lucia">Asignar rol</h2>
+            <p>Lucía Torres · lucia.torres@example.com</p>
+            <div class="admin-campo">
+                <label for="nuevo-rol-lucia">Rol</label>
+                <select id="nuevo-rol-lucia" class="form-select" required>
+                    <option>Alumno</option>
+                    <option>Instructor</option>
+                    <option selected>Administrador</option>
+                </select>
+            </div>
+            <p class="admin-nota">Es tu propia cuenta: si dejas de ser Administrador perderás el acceso a esta sección.</p>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Asignar rol</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-modal" id="rol-diego" role="dialog" aria-modal="true" aria-labelledby="titulo-rol-diego">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">ASIGNAR ROL</span>
+            <h2 id="titulo-rol-diego">Asignar rol</h2>
+            <p>Diego Ruiz · diego.ruiz@example.com</p>
+            <div class="admin-campo">
+                <label for="nuevo-rol-diego">Rol</label>
+                <select id="nuevo-rol-diego" class="form-select" required>
+                    <option selected>Alumno</option>
+                    <option>Instructor</option>
+                    <option>Administrador</option>
+                </select>
+            </div>
+            <p class="admin-nota">Consulta qué puede hacer cada rol en <a href="roles.html">Roles y permisos</a>.</p>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Asignar rol</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-modal" id="rol-elena" role="dialog" aria-modal="true" aria-labelledby="titulo-rol-elena">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <form class="admin-modal-caja" action="usuarios.html#cambios-guardados">
+            <span class="admin-etiqueta">ASIGNAR ROL</span>
+            <h2 id="titulo-rol-elena">Asignar rol</h2>
+            <p>Elena Morales · elena.morales@example.com</p>
+            <div class="admin-campo">
+                <label for="nuevo-rol-elena">Rol</label>
+                <select id="nuevo-rol-elena" class="form-select" required>
+                    <option>Alumno</option>
+                    <option selected>Instructor</option>
+                    <option>Administrador</option>
+                </select>
+            </div>
+            <p class="admin-nota">Consulta qué puede hacer cada rol en <a href="roles.html">Roles y permisos</a>.</p>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <button type="submit" class="admin-btn admin-btn-principal">Asignar rol</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- =================== ELIMINAR (uno por usuario) ===================
+         El botón «Eliminar» es una etiqueta con una casilla oculta dentro: al marcarla,
+         el CSS oculta la fila, cierra la ventana y muestra el mensaje. -->
+    <div class="admin-modal admin-modal-eliminar" id="eliminar-ana" role="alertdialog" aria-modal="true" aria-labelledby="titulo-eliminar-ana" aria-describedby="texto-eliminar-ana">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <div class="admin-modal-caja">
+            <div class="admin-icono admin-icono-peligro" aria-hidden="true"><i class="bi bi-trash3"></i></div>
+            <span class="admin-etiqueta">CONFIRMACIÓN</span>
+            <h2 id="titulo-eliminar-ana">¿Eliminar esta cuenta?</h2>
+            <p id="texto-eliminar-ana">Vas a eliminar a <strong>Ana García López</strong> (ana.garcia@example.com). Esta acción no se puede deshacer y el usuario no podrá volver a iniciar sesión.</p>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <label class="admin-btn admin-btn-peligro"><input type="checkbox" id="borrar-ana" class="admin-confirmar"> <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-modal admin-modal-eliminar" id="eliminar-carlos" role="alertdialog" aria-modal="true" aria-labelledby="titulo-eliminar-carlos" aria-describedby="texto-eliminar-carlos">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <div class="admin-modal-caja">
+            <div class="admin-icono admin-icono-peligro" aria-hidden="true"><i class="bi bi-trash3"></i></div>
+            <span class="admin-etiqueta">CONFIRMACIÓN</span>
+            <h2 id="titulo-eliminar-carlos">¿Eliminar esta cuenta?</h2>
+            <p id="texto-eliminar-carlos">Vas a eliminar a <strong>Carlos Méndez</strong> (carlos.mendez@example.com). Esta acción no se puede deshacer y el usuario no podrá volver a iniciar sesión.</p>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <label class="admin-btn admin-btn-peligro"><input type="checkbox" id="borrar-carlos" class="admin-confirmar"> <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-modal admin-modal-eliminar" id="eliminar-diego" role="alertdialog" aria-modal="true" aria-labelledby="titulo-eliminar-diego" aria-describedby="texto-eliminar-diego">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <div class="admin-modal-caja">
+            <div class="admin-icono admin-icono-peligro" aria-hidden="true"><i class="bi bi-trash3"></i></div>
+            <span class="admin-etiqueta">CONFIRMACIÓN</span>
+            <h2 id="titulo-eliminar-diego">¿Eliminar esta cuenta?</h2>
+            <p id="texto-eliminar-diego">Vas a eliminar a <strong>Diego Ruiz</strong> (diego.ruiz@example.com). Esta acción no se puede deshacer y el usuario no podrá volver a iniciar sesión.</p>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <label class="admin-btn admin-btn-peligro"><input type="checkbox" id="borrar-diego" class="admin-confirmar"> <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-modal admin-modal-eliminar" id="eliminar-elena" role="alertdialog" aria-modal="true" aria-labelledby="titulo-eliminar-elena" aria-describedby="texto-eliminar-elena">
+        <a href="#" class="admin-modal-fondo" aria-label="Cerrar" tabindex="-1"></a>
+        <div class="admin-modal-caja">
+            <div class="admin-icono admin-icono-peligro" aria-hidden="true"><i class="bi bi-trash3"></i></div>
+            <span class="admin-etiqueta">CONFIRMACIÓN</span>
+            <h2 id="titulo-eliminar-elena">¿Eliminar esta cuenta?</h2>
+            <p id="texto-eliminar-elena">Vas a eliminar a <strong>Elena Morales</strong> (elena.morales@example.com). Esta acción no se puede deshacer y el usuario no podrá volver a iniciar sesión.</p>
+            <div class="admin-acciones">
+                <a href="#" class="admin-btn admin-btn-secundario">Cancelar</a>
+                <label class="admin-btn admin-btn-peligro"><input type="checkbox" id="borrar-elena" class="admin-confirmar"> <i class="bi bi-trash3" aria-hidden="true"></i> Eliminar</label>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
